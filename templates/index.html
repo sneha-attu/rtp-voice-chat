@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>RTP Voice Chat</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding-top:120px;
+}
+
+.container{
+background:#1e293b;
+padding:40px;
+width:400px;
+margin:auto;
+border-radius:12px;
+box-shadow:0px 0px 20px rgba(0,0,0,0.3);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:6px;
+border:none;
+}
+
+button{
+padding:12px 25px;
+background:#22c55e;
+border:none;
+border-radius:8px;
+font-size:16px;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>RTP Voice Chat</h1>
+
+<p>Real-time voice communication using RTP</p>
+
+<form id="chatForm">
+
+<input name="local_port" placeholder="Local Port (5004)">
+<input name="remote_host" placeholder="Remote Host (127.0.0.1)">
+<input name="remote_port" placeholder="Remote Port (5005)">
+
+<br>
+
+<button type="submit">Start Voice Chat</button>
+
+</form>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+
+document.getElementById("chatForm").addEventListener("submit", function(e){
+
+e.preventDefault()
+
+let formData = new FormData(this)
+
+fetch("/start",{
+method:"POST",
+body:formData
+})
+
+.then(response=>{
+document.getElementById("status").innerText="Voice chat started!"
+})
+
+})
+
+</script>
+
+</body>
+
+</html>
